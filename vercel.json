@@ -10,7 +10,7 @@
     }
   },
   "redirects": [
-    { "source": "/biographie/:path*", "destination": "/#about", "permanent": true }
+    { "source": "/biographie(/.*)?", "destination": "/#about", "permanent": true }
   ],
   "rewrites": [
     {
