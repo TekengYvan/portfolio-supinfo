@@ -120,6 +120,13 @@ export const gcd4f = {
 };
 export const certificates = [
   {
+    "id": "robotique",
+    "name": "Robotique et automatisme",
+    "issuer": "NovaSavo",
+    "en": "Robotics and Automation",
+    "verificationMismatch": true
+  },
+  {
     "id": "junior-analyst",
     "name": "Junior Cybersecurity Analyst Career Path Exam",
     "issuer": "Cisco Networking Academy",

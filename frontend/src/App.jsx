@@ -72,6 +72,9 @@ function Credential({ item, t, compact = false }) {
         <img loading="lazy" src={src + "-thumb.webp"} alt={name} />
       </button>
       {!compact && <><h3>{name}</h3><p>{issuer}</p></>}
+      {item.verificationMismatch && (
+        <p>{t("Le QR code de ce document renvoie à un autre titulaire.", "The QR code on this document lists a different holder.")}</p>
+      )}
       <div className="proof-links">
         <button onClick={() => setOpen(true)}>{label}</button>
         {item.originalPdf && <a href={item.originalPdf} target="_blank" rel="noopener noreferrer">
@@ -853,11 +856,6 @@ function App() {
                       )}
                     </li>
                   </ul>
-                </article>
-                <article>
-                  <span className="timeline-date">2026</span>
-                  <h3>{t("Robotique et automatisme", "Robotics and Automation")}</h3>
-                  <p>{t("Formation complémentaire", "Additional training")} · NovaSavo</p>
                 </article>
                 <article>
                   <span className="timeline-date">2016 — 2023</span>
