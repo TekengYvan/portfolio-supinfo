@@ -22,6 +22,7 @@ const pages = new Map([[base, person.image]]);
 const route = project => "/projets/" + project.slug + "/";
 const links = projects.map(p => `<li><a href="${route(p)}">${escape(p.name)}</a></li>`).join("\n");
 const nav = '<nav><a href="/">YVAN.TEKENG</a><a href="/#projects">Projets</a><a href="/#contact">Contact</a></nav>';
+const bioCss = readFileSync("biography.css", "utf8");
 const css = `
 body{margin:0;background:#f5f8fa;color:#142e41;font:17px/1.65 system-ui,sans-serif}
 main{max-width:1000px;margin:auto;padding:0 6vw 60px}nav{display:flex;align-items:center;gap:4vw;padding:24px 0;border-bottom:1px solid #bccfd7;font-size:14px}
@@ -52,49 +53,74 @@ function page(path, title, description, image, schema, content, interactive = fa
 <meta name="twitter:card" content="${interactive ? "summary_large_image" : "summary"}">
 <script type="application/ld+json">${JSON.stringify({ ...schema, url, description }).replaceAll("<","\\u003c")}</script>
 ${interactive ? home.match(/<(?:script type="module"|link rel="stylesheet")[^>]*>(?:<\/script>)?/g).join("\n") : ""}
-</head><body><div id="root"><style>${css}</style><main>${nav}${content}</main></div></body></html>`;
+</head><body><div id="root"><style>${interactive ? css : bioCss}</style><main>${nav}${content}</main></div></body></html>`;
   mkdirSync("dist" + path, { recursive: true });
   writeFileSync("dist" + path + "index.html", doc);
 }
 const bioTitle = person.name + " — Biographie, compétences et projets";
-const bioDescription = "De la mode sur mesure à la sécurité routière, découvrez les projets, la formation et les compétences de Yvan Tekeng, ingénieur logiciel à Douala.";
+const bioDescription = "Ingénieur des travaux en génie logiciel à Douala, Yvan Tekeng est major de la promotion 2026 à l’IAI-Cameroun et finaliste régional africain du GCD4F avec NextLuk.";
 const verified = certificates.filter(c => c.verifyUrl);
 page("/biographie/", bioTitle, bioDescription, person.image,
   { ...profile, name: bioTitle, mainEntity: { ...person, mainEntityOfPage: base + "biographie/" } }, `
-<header><div><small>DOUALA · CAMEROUN</small>
-<h1>${person.name}</h1>
-<strong>Ingénieur des travaux en génie logiciel</strong>
-<p>Je suis Yvan Tekeng, ingénieur des travaux en génie logiciel à Douala et major de la promotion 2026 en génie logiciel à l’IAI-Cameroun. Je développe des applications web et mobiles. Mes projets réunissent aussi la cybersécurité, l’intelligence artificielle et les objets connectés.</p>
-<p><a href="/cv/Tekeng-Yvan-FR.pdf">CV en français</a> · <a href="/cv/Tekeng-Yvan-EN.pdf">English CV</a></p></div>
-<figure><img src="/images/tekeng-yvan.jpeg" alt="Portrait de ${person.name}, ingénieur logiciel à Douala"><figcaption>${person.name}</figcaption></figure></header>
-<h2>De la prise de mesures à la détection d’accidents</h2>
-<p>Comment choisir une tenue sur mesure sans se rendre dans un atelier ? Comment signaler un accident si la personne au volant ne peut pas appeler ? Ces deux questions m’ont amené à travailler sur la manière dont une application reçoit une information, l’interprète et la transmet à la bonne personne.</p>
-<h3><a href="/projets/nextluk/">NextLuk</a> · Mode et intelligence artificielle</h3>
-<p>Avec l’équipe 94, j’ai travaillé sur une plateforme qui relie clients, stylistes et tailleurs. Le projet associe prise de mesures, essayage virtuel et suivi des commandes. Nous avons atteint les finales régionales africaines du GCD4F en 2026.</p>
-<h3><a href="/projets/lifeline-saver/">Lifeline Saver</a> · Sécurité routière</h3>
-<p>Ce prototype relie un véhicule connecté à une application mobile. L’objectif est de détecter une situation critique et de transmettre une alerte avec les coordonnées GPS aux contacts d’urgence. Le projet réunit React Native, Python, Node.js et l’Internet des objets.</p>
-<h2>Mes compétences en pratique</h2>
-<p><strong>Développement web et mobile.</strong> J’utilise React, TypeScript et React Native pour construire des interfaces. Sur <a href="/projets/joblink/">JobLink</a>, une API Django REST relie l’application mobile de mise en relation et le portail web d’administration.</p>
-<p><strong>Analyse des systèmes et bases de données.</strong> Je modélise les rôles, les données et les opérations d’une application. Dans <a href="/projets/cosmetic-pro/">Cosmetic Pro</a>, le suivi des produits et des stocks repose sur Java Swing, JDBC et MySQL.</p>
-<p><strong>Cybersécurité et science des données.</strong> Mes travaux universitaires portent sur la confidentialité, l’intégrité et la disponibilité des données. Mon <a href="/projets/malware-detection/">projet de détection de logiciels malveillants</a> explore la classification avec Python.</p>
-<p><strong>Objets connectés.</strong> Pour <a href="/projets/smartbell/">SmartBell</a>, j’ai adapté un projet open source de sonnerie scolaire qui associe une application Flutter à un contrôleur ESP32.</p>
-<p><strong>Cartographie et 3D.</strong> <a href="/projets/mboa360/">Mboa360</a> permet de découvrir le patrimoine culturel camerounais grâce à une carte interactive, des visites virtuelles et des scènes 3D.</p>
-<h2>Ma manière de travailler</h2>
-<p>Dans une compétition académique en génie logiciel, j’ai participé à l’analyse des besoins, à la modélisation UML et au développement en équipe. Sur une application comme JobLink, cette démarche permet de distinguer ce que voit le client, ce que peut modifier le prestataire et ce que doit vérifier l’administrateur.</p>
-<p>Je travaille avec Git pour suivre les modifications du code. Selon les besoins du projet, mes outils comprennent aussi Node.js et Express, Django, Laravel, PostgreSQL et MongoDB. Pour l’intégration de l’intelligence artificielle et le traitement d’images, j’ai étudié TensorFlow et OpenCV.</p>
-<h2>Formation et expérience</h2>
-<p><strong>2010 – 2023 · Parcours bilingue.</strong> J’ai obtenu le First School Leaving Certificate au Groupe scolaire bilingue Les Petits Génies. Au lycée bilingue de Bobongo Petit Paris, j’ai poursuivi mes études en sciences et obtenu le GCE Ordinary Level et le GCE Advanced Level avec distinction.</p>
-<p>J’ai étudié le génie logiciel à l’Institut Africain d’Informatique (IAI-Cameroun) de 2023 à 2026. J’y ai obtenu un diplôme de technicien supérieur avec distinction en 2025, une licence professionnelle et le diplôme d’ingénieur des travaux en génie logiciel. En septembre 2026, j’ai terminé <strong>major de ma promotion en génie logiciel en 2026</strong>.</p>
-<p>De juin à septembre 2025, chez Welldone &amp; Co Enterprise à Yaoundé, j’ai installé et configuré des systèmes informatiques, participé à la sécurité du réseau et accompagné les utilisateurs.</p>
-<p><strong>Cybersécurité appliquée.</strong> De février à mai 2025, j’ai travaillé sur la classification de fichiers suspects en Python dans le cadre d’un hackathon. En janvier et février 2026, mon projet universitaire de sécurité informatique a porté sur l’analyse des risques, la rédaction de rapports techniques et la présentation de solutions. Des exercices sur Cisco et TryHackMe ont complété ces travaux.</p>
-<h2>Langues et centres d’intérêt</h2>
-<p>Je parle français et anglais, et j’ai un niveau intermédiaire en chinois. En dehors du développement, je consacre du temps à la lecture, à la recherche et au football. J’aime particulièrement les problèmes de logique et les projets qui demandent de travailler à plusieurs.</p>
-<h2>Certifications vérifiables</h2>
-<ul>${verified.map(c=>`<li><a href="${escape(c.verifyUrl)}">${escape(c.name)}</a> · ${escape(c.issuer)}</li>`).join("")}</ul>
-<p><a href="/#certifications">Consulter les documents et les autres formations</a></p>
-<h2>Les ${projects.length} projets du portfolio</h2>
-<div class="work-list">${projects.map(p => `<article><h3><a href="${route(p)}">${escape(p.name)}</a></h3><p>${escape(p.description[0])}</p><small>${escape(p.tech.slice(0,5).join(" · "))}</small></article>`).join("")}</div>
-<h2>Me retrouver</h2><p>${person.sameAs.map((u,i)=>`<a rel="me" href="${u}">${["GitHub","LinkedIn","Credly"][i]}</a>`).join(" · ")} · <a href="/#contact">Me contacter</a></p>`);
+<header>
+  <div>
+    <small>Douala · Cameroun</small>
+    <h1>${person.name}</h1>
+    <p class="role">Ingénieur des travaux en génie logiciel</p>
+    <p>Yvan Tekeng conçoit des applications web et mobiles. Ses travaux portent sur la sécurité des systèmes, le traitement des données et la communication entre applications et objets connectés.</p>
+    <p>Major de la promotion 2026 en génie logiciel à l’IAI-Cameroun, il a également atteint les finales régionales africaines du GCD4F avec l’équipe de NextLuk.</p>
+    <div class="actions"><a href="/cv/Tekeng-Yvan-FR.pdf">CV en français ↓</a><a href="/cv/Tekeng-Yvan-EN.pdf" lang="en">English CV ↓</a></div>
+  </div>
+  <figure><img src="/images/tekeng-yvan.jpeg" alt="Portrait de ${person.name}, ingénieur logiciel à Douala" width="952" height="1276"></figure>
+</header>
+<section><h2>Réalisations majeures</h2><div>
+  <article><small>Mode sur mesure · Projet collectif</small>
+  <h3><a href="/projets/nextluk/">NextLuk ↗</a></h3>
+  <p>Au sein de l’équipe 94, Yvan a participé à la conception d’une plateforme qui permet aux clients, aux stylistes et aux tailleurs de préparer une commande à distance. Le projet associe la prise de mensurations, l’essayage virtuel et le suivi de la confection.</p>
+  <p>En mai 2026, l’équipe a accédé aux finales régionales africaines de la neuvième édition du GCD4F, dans la catégorie enseignement supérieur.</p></article>
+  <article><small>Sécurité routière · Prototype connecté</small>
+  <h3><a href="/projets/lifeline-saver/">Lifeline Saver ↗</a></h3>
+  <p>Yvan a conçu un prototype de détection d’accidents qui relie un véhicule équipé de capteurs à une application mobile. Lorsqu’un accident est détecté, le système est conçu pour transmettre une alerte et les coordonnées GPS du véhicule aux contacts d’urgence.</p>
+  <p>Ce projet mobilise React Native pour l’application mobile, ainsi que Python et Node.js pour le traitement et la transmission des données.</p></article>
+</div></section>
+<section><h2>Expérience et formation</h2><div>
+  <article><small>2023 – 2026 · IAI-Cameroun</small>
+  <h3>Génie logiciel</h3>
+  <p>À l’Institut Africain d’Informatique, Yvan a obtenu un diplôme de technicien supérieur avec distinction en 2025, puis une licence professionnelle et un diplôme d’ingénieur des travaux en génie logiciel. En septembre 2026, il a terminé premier de sa promotion.</p>
+  <p>Sa formation comprenait l’analyse des besoins, la modélisation UML et le développement en équipe. Lors d’un projet universitaire en sécurité informatique, il a analysé les risques, rédigé des rapports techniques et présenté les mesures de protection proposées.</p></article>
+  <article><small>Juin – septembre 2025 · Yaoundé</small>
+  <h3>Stage en informatique chez Welldone &amp; Co Enterprise</h3>
+  <p>Yvan a installé et configuré des systèmes informatiques, contribué à la sécurisation du réseau et assuré l’assistance technique des utilisateurs internes. Il a également participé au développement de solutions numériques pour l’entreprise.</p></article>
+  <article><small>2016 – 2023 · Enseignement secondaire</small>
+  <h3>Lycée bilingue de Bobongo Petit Paris</h3>
+  <p>Il a suivi la filière scientifique et obtenu le GCE Ordinary Level et le GCE Advanced Level avec distinction.</p></article>
+</div></section>
+<section><h2>Compétences techniques</h2><div>
+  <h3>Applications web et mobiles</h3>
+  <p>Yvan utilise React, TypeScript et React Native. Sur <a href="/projets/joblink/">JobLink</a>, une API Django REST relie l’application mobile au portail d’administration et gère les échanges entre clients et prestataires.</p>
+  <h3>Conception logicielle et bases de données</h3>
+  <p>Son travail couvre la modélisation des données et la gestion des droits d’accès. <a href="/projets/cosmetic-pro/">Cosmetic Pro</a> illustre cette pratique avec une application de gestion de stocks développée en Java Swing, JDBC et MySQL.</p>
+  <h3>Cybersécurité et analyse de données</h3>
+  <p>Lors d’un hackathon en 2025, Yvan a travaillé sur la <a href="/projets/malware-detection/">classification de fichiers suspects en Python</a>. Il a complété cette expérience par des exercices de détection et de prévention des menaces sur Cisco et TryHackMe.</p>
+  <h3>Systèmes embarqués et interfaces interactives</h3>
+  <p>Pour <a href="/projets/smartbell/">SmartBell</a>, il a adapté une solution libre de sonnerie scolaire associant Flutter à un contrôleur ESP32. Avec <a href="/projets/mboa360/">Mboa360</a>, il a exploré la cartographie et la visualisation 3D pour présenter le patrimoine culturel camerounais.</p>
+</div></section>
+<section><h2>Certifications</h2><div>
+  <p>Les liens ci-dessous permettent de consulter les justificatifs auprès des organismes de formation ou sur Credly.</p>
+  <ul class="proofs">${verified.map(c=>`<li><a href="${escape(c.verifyUrl)}">${escape(c.name)}</a><span>${escape(c.issuer)}</span></li>`).join("")}</ul>
+  <a href="/#certifications">Voir toutes les attestations →</a>
+</div></section>
+<section><h2>Langues et intérêts</h2><div>
+  <p>Yvan s’exprime en français et en anglais et possède un niveau intermédiaire en chinois. Il s’intéresse à la recherche en informatique, à la lecture et au football.</p>
+</div></section>
+<section><h2>Projets</h2><div>
+  <details><summary>Consulter les ${projects.length} fiches de projets</summary><ul class="projects">${links}</ul></details>
+</div></section>
+<section><h2>Contact</h2><div>
+  <p><a href="mailto:tekengyvan2@gmail.com">tekengyvan2@gmail.com</a></p>
+  <p>${person.sameAs.map((u,i)=>`<a rel="me" href="${u}">${["GitHub","LinkedIn","Credly"][i]}</a>`).join(" · ")}</p>
+  <a class="contact" href="/#contact">Contacter Yvan Tekeng →</a>
+</div></section>`);
 
 for (const p of projects) {
   if (!/^[a-z0-9-]+$/.test(p.slug)) throw Error("Unexpected slug " + p.slug);
