@@ -1,7 +1,7 @@
 import { biography } from "./biography.mjs";
 import { Intro, ParticleField } from "./HomeEffects";
 import LifelineVisual from "./LifelineVisual";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useTheme } from "./useTheme";
 import Typewriter from "./Typewriter";
 import ProjectDetail from "./ProjectDetail";
@@ -216,6 +216,9 @@ function HeroMotion() {
 }
 
 function App() {
+  useLayoutEffect(() => {
+    document.documentElement.removeAttribute("data-startup");
+  }, []);
   const [language, setLanguage] = useState(() => {
     try {
       return localStorage.getItem("portfolio-language") === "en" ? "en" : "fr";

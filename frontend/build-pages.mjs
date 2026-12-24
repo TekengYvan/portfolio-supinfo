@@ -9,6 +9,7 @@ const { projects, certificates } = await server.ssrLoadModule("/src/portfolioDat
   .finally(() => server.close());
 
 const home = readFileSync("dist/index.html", "utf8");
+const startup = home.match(/<style id="startup-style">[\s\S]*?<\/script>/)[0];
 const profile = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const base = profile.url;
 const person = profile.mainEntity;
@@ -42,6 +43,7 @@ function page(path, title, description, image, schema, content) {
   pages.set(url, image);
   const doc = `<!doctype html><html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${startup}
 <link rel="icon" href="/favicon.svg"><title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}"><meta name="author" content="${person.name}">
 <meta name="robots" content="index,follow,max-image-preview:large">

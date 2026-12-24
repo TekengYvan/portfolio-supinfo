@@ -3,6 +3,25 @@
   <head>
     <meta name="google-site-verification" content="h7SezeQzS0UcvWhEAX4VEleg7yBu7Urp62o4i0S2Jlk" />
     <meta charset="UTF-8" />
+    <!-- Start with the intro background while the interactive app loads. -->
+    <style id="startup-style">
+      html[data-startup] #root > main { display: none }
+      html[data-startup] body { margin: 0; background: #f4f7fa }
+      html[data-startup="intro"] body { background: #071722 }
+      @media (prefers-color-scheme: dark) {
+        html[data-startup="page"] body { background: #0d1822 }
+      }
+    </style>
+    <script id="startup-script">
+      (() => {
+        const root = document.documentElement;
+        const intro = location.pathname === "/" && !location.hash && !location.search &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        root.dataset.startup = intro ? "intro" : "page";
+        // Restore the readable HTML if the application bundle fails to load.
+        setTimeout(() => root.removeAttribute("data-startup"), 6000);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#087f91" />

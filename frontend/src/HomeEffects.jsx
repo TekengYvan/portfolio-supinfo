@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const introDuration = 3500;
 
 export function Intro() {
   const dialog = useRef(null);
   const [visible, setVisible] = useState(() =>
-    location.pathname === "/" && !location.hash && !location.search && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    document.documentElement.dataset.startup === "intro"
   );
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!visible) return;
     const node = dialog.current;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
