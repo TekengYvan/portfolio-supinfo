@@ -1,3 +1,4 @@
+import { biography } from "./biography.mjs";
 import { Intro, ParticleField } from "./HomeEffects";
 import LifelineVisual from "./LifelineVisual";
 import { useEffect, useState } from "react";
@@ -226,6 +227,11 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("All");
   const [showAll, setShowAll] = useState(false);
+  useEffect(() => {
+    if (window.location.hash === "#about") {
+      document.getElementById("about")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
   const slug = window.location.pathname.split("/")[2] ||
     new URLSearchParams(window.location.search).get("project");
   const selected = projects.find(p => p.slug === slug);
@@ -680,9 +686,21 @@ function App() {
                     "From accident detection to AI-powered fashion, I’m interested in technology that addresses real needs. I enjoy learning, collaborating and turning an idea into a working application.",
                   )}
                 </p>
-                <a className="text-link" href="/biographie/">
-                  {t("Biographie et compétences", "Biography and skills (FR)")} <ArrowRight size={16} />
-                </a>
+                <details className="about-more">
+                  <summary>
+                    <span>{t("Lire davantage", "Read more")}</span>
+                    <span>{t("Réduire", "Show less")}</span>
+                  </summary>
+                  {biography.map(({ title, text, project }) => (
+                    <div key={title[0]}>
+                      <h4>{title[i]}</h4>
+                      <p>{text[i]}</p>
+                      {project && <a href={`/projets/${project}/`}>
+                        {t("Voir le projet", "View project")} <ArrowUpRight size={14} />
+                      </a>}
+                    </div>
+                  ))}
+                </details>
                 <div className="cv-links">
                   <a
                     className="button primary"

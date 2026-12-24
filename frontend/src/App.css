@@ -2547,3 +2547,24 @@ body:has(.yt-intro[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .yt-intro, .particle-field { display: none; }
 }
+
+.about-more { margin: 1rem 0; color: var(--text); }
+.about-more summary, .about-more a {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.about-more summary::-webkit-details-marker { display: none; }
+.about-more summary::after { content: "+"; font-size: 1.2rem; }
+.about-more[open] summary::after { content: "−"; }
+.about-more:not([open]) summary span:last-child,
+.about-more[open] summary span:first-child { display: none; }
+.about-more > div { border-top: 1px solid var(--border); padding: 18px 0; }
+.about-more h4 { font: 600 1.06rem/1.4 "Space Grotesk", sans-serif; }
+.about-more p { color: var(--muted); font-size: .94rem; line-height: 1.75; margin-top: 8px; }
+.about-grid:has(.about-more[open]) { align-items: start; }

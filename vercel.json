@@ -9,6 +9,9 @@
       "entrypoint": "index.js"
     }
   },
+  "redirects": [
+    { "source": "/biographie/:path*", "destination": "/#about", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api(/.*)?",

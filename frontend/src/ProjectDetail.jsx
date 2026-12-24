@@ -28,7 +28,7 @@ export default function ProjectDetail({ project, projects, language, onSelect, o
         <p className="detail-lead">{project.description[i]}</p>
         <div className="detail-byline">
           <span><Layers size={15} />{project.type[i]}</span>
-          <span><UserRound size={15} /><a href="/biographie/">Tekeng Djang Yvan Duplex Pacom</a></span>
+          <span><UserRound size={15} /><a href="/#about">Tekeng Djang Yvan Duplex Pacom</a></span>
           <span><CalendarDays size={15} />{project.period?.[i] || t("Version présentée · 2026", "Featured version · 2026")}</span>
         </div>
         {project.live && <a className="button primary detail-hero-link" href={project.live} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />{t("Voir le projet", "Live project")}</a>}

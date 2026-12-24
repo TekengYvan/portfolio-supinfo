@@ -1,16 +1,14 @@
 ﻿import { defineConfig } from "vite";
-import { existsSync, readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [
     react(),
     {
-      name: "preview-built-biography",
+      name: "redirect-old-biography",
       configureServer(server) {
-        server.middlewares.use("/biographie", (req, res, next) => {
-          if (!existsSync("dist/biographie/index.html")) return next();
-          res.setHeader("Content-Type", "text/html; charset=utf-8");
-          res.end(readFileSync("dist/biographie/index.html"));
+        server.middlewares.use("/biographie", (_req, res) => {
+          res.writeHead(308, { Location: "/#about" });
+          res.end();
         });
       },
     },
