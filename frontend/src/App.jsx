@@ -1,3 +1,4 @@
+import { Intro, ParticleField } from "./HomeEffects";
 import LifelineVisual from "./LifelineVisual";
 import { useEffect, useState } from "react";
 import { useTheme } from "./useTheme";
@@ -29,7 +30,7 @@ import {
   Monitor,
   Layers,
 } from "lucide-react";
-import { profile, projects, certificates } from "./portfolioData";
+import { profile, projects, certificates, gcd4f } from "./portfolioData";
 import "./App.css";
 const { github, linkedin, email } = profile;
 function External({ href, children, ...props }) {
@@ -58,6 +59,158 @@ function SectionTitle({ number, label, title, word, children }) {
     </div>
   );
 }
+function Credential({ item, t, compact = false }) {
+  const { id, issuer, verifyUrl } = item;
+  const name = t(item.name, item.en || item.name);
+  const src = "/certificates/" + id;
+  const [open, setOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const label = t("Voir le certificat", "View certificate");
+  return (
+    <div className={compact ? "team-proof" : "credential"}>
+      <button className="proof-image" onClick={() => setOpen(true)} aria-label={label + " · " + name}>
+        <img loading="lazy" src={src + "-thumb.webp"} alt={name} />
+      </button>
+      {!compact && <><h3>{name}</h3><p>{issuer}</p></>}
+      <div className="proof-links">
+        <button onClick={() => setOpen(true)}>{label}</button>
+        {item.originalPdf && <a href={item.originalPdf} target="_blank" rel="noopener noreferrer">
+          {t("PDF original", "Original PDF")} <ArrowUpRight size={15} />
+        </a>}
+        {verifyUrl && <a href={verifyUrl} target="_blank" rel="noopener noreferrer">
+          <ShieldCheck size={15} /> {t("Vérifier", "Verify")}
+        </a>}
+      </div>
+      {open && (
+        <dialog className="proof-dialog" aria-label={name}
+          ref={node => { if (node && !node.open) node.showModal(); }}
+          onClose={() => { setOpen(false); setZoomed(false); }}
+          onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          <div className="proof-toolbar">
+            <button className="proof-zoom" aria-pressed={zoomed} onClick={() => setZoomed(!zoomed)}>
+              {zoomed ? t("Ajuster", "Fit") : "Zoom +"}
+            </button>
+            <a href={src + ".webp"} target="_blank" rel="noopener noreferrer">
+              {t("Pleine résolution", "Full resolution")} <ArrowUpRight size={16} />
+            </a>
+            <button autoFocus aria-label={t("Fermer", "Close")} onClick={e => e.currentTarget.closest("dialog").close()}><X /></button>
+          </div>
+          <div className="proof-view" data-zoom={zoomed}>
+            <img src={src + ".webp"} alt={name} />
+          </div>
+        </dialog>
+      )}
+    </div>
+  );
+}
+
+function useReveal(selector, revision) {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-in");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    document.querySelectorAll(selector).forEach(node => {
+      if (!node.classList.contains("reveal-in")) observer.observe(node);
+    });
+    return () => observer.disconnect();
+  }, [selector, revision]);
+}
+
+function Credentials({ t }) {
+  const [expanded, setExpanded] = useState(false);
+  return <>
+    <div className="certifications">
+      {(expanded ? certificates : certificates.slice(0, 6)).map(item => (
+        <Credential key={item.id} item={item} t={t} />
+      ))}
+    </div>
+    <div className="projects-expand">
+      <button className="proof-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? t("Réduire", "Show less") : t(`Voir les ${certificates.length} certifications`, `View all ${certificates.length} certificates`)}
+        {expanded ? <Minus size={16} /> : <Plus size={16} />}
+      </button>
+    </div>
+  </>;
+}
+
+function HeroMotion() {
+  useEffect(() => {
+    const hero = document.querySelector("#home");
+    const portrait = hero.querySelector(".hero-portrait");
+    const lines = document.querySelectorAll(".timeline");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      if (motion.matches) return;
+      const box = hero.getBoundingClientRect();
+      const photo = portrait.getBoundingClientRect();
+      const offset = (innerHeight - photo.top * 2 - photo.height) / (innerHeight + photo.height);
+      portrait.style.setProperty("--drift", Math.max(-1, Math.min(1, offset)) * 14 + "px");
+      const progress = Math.min(1, Math.max(0, -box.top / box.height));
+      hero.style.setProperty("--lift", -progress * 95 + "px");
+      hero.style.setProperty("--fade", 1 - progress);
+      hero.style.setProperty("--spin", progress * 150 + "deg");
+      lines.forEach(line => {
+        const rect = line.getBoundingClientRect();
+        const ratio = (innerHeight * .72 - rect.top) / (rect.height + innerHeight * .12);
+        line.style.setProperty("--progress", Math.max(0, Math.min(1, ratio)));
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    function point(event) {
+      if (motion.matches || event.pointerType === "touch") return;
+      const box = hero.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width;
+      const y = (event.clientY - box.top) / box.height;
+      hero.style.setProperty("--px", x - .5);
+      hero.style.setProperty("--py", y - .5);
+      hero.style.setProperty("--yaw", ((event.clientX - box.left) / box.width - .5) * 90 + "deg");
+      hero.style.setProperty("--pitch", (.5 - (event.clientY - box.top) / box.height) * 45 + "deg");
+    }
+    function reset() {
+      hero.style.removeProperty("--px");
+      hero.style.removeProperty("--py");
+      hero.style.removeProperty("--yaw");
+      hero.style.removeProperty("--pitch");
+    }
+    draw();
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    motion.addEventListener("change", schedule);
+    hero.addEventListener("pointermove", point);
+    hero.addEventListener("pointerleave", reset);
+    return () => {
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      motion.removeEventListener("change", schedule);
+      hero.removeEventListener("pointermove", point);
+      hero.removeEventListener("pointerleave", reset);
+    };
+  }, []);
+  return (
+    <div className="motion-stage" aria-hidden="true">
+      <div className="motion-camera">
+        <div className="motion-cube">
+          {[Code2, Cpu, Layers, ShieldCheck, Database, BrainCircuit].map((Icon, i) => (
+            <span key={i}><Icon size="56%" strokeWidth={1.45} /></span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [language, setLanguage] = useState(() => {
     try {
@@ -76,6 +229,8 @@ function App() {
         p.slug === new URLSearchParams(window.location.search).get("project"),
     ) || null;
   const [selected, setSelected] = useState(fromUrl);
+  useReveal(".section:not(#certifications) .section-heading, .timeline article, .achievement", selected);
+  useReveal(".project-card", selected ? "detail" : filter + showAll);
   function openProject(project) {
     window.history.pushState(
       { project: true },
@@ -114,7 +269,7 @@ function App() {
   useEffect(() => {
     document.title = selected
       ? selected.name + " — Yvan Tekeng"
-      : "Yvan Tekeng — Génie logiciel & innovation";
+      : "Yvan Tekeng — Ingénieur logiciel à Douala, Cameroun";
   }, [selected]);
   const i = language === "fr" ? 0 : 1;
   const t = (fr, en) => (i === 0 ? fr : en);
@@ -198,6 +353,7 @@ function App() {
   ];
   return (
     <div onClick={homeNavigation}>
+      <Intro />
       <a className="skip-link" href="#main">
         {t("Aller au contenu", "Skip to content")}
       </a>
@@ -268,6 +424,8 @@ function App() {
       ) : (
         <main id="main">
           <section className="hero grid-paper" id="home">
+            <HeroMotion />
+            <ParticleField />
             <div className="hero-copy">
               <p className="eyebrow">[ 00 ] — INTRODUCTION</p>
               <div className="role">
@@ -366,7 +524,7 @@ function App() {
                   YVAN DUPLEX PACOM
                 </span>
                 <span>
-                  <MapPin size={13} /> Yaoundé, Cameroun
+                  <MapPin size={13} /> {t("Douala, Cameroun", "Douala, Cameroon")}
                 </span>
               </div>
               <span className="portrait-cross" aria-hidden="true">
@@ -374,16 +532,18 @@ function App() {
               </span>
             </div>
           </section>
-          <div className="expertise-strip">
-            {expertise.map(([Icon, name], n) => (
-              <a href="#expertise" key={name}>
-                <span className="mono">0{n + 1}</span>
-                <Icon size={19} />
-                {name}
-                <ArrowUpRight size={14} />
-              </a>
+          <a className="skills-ribbon" href="#expertise">
+            {[0, 1].map(copy => (
+              <div className="expertise-strip" key={copy} aria-hidden={copy === 1}>
+                {expertise.map(([Icon, name], n) => (
+                  <span className="skill-item" key={name}>
+                    <span className="mono">0{n + 1}</span>
+                    <Icon size={19} />{name}<ArrowUpRight size={14} />
+                  </span>
+                ))}
+              </div>
             ))}
-          </div>
+          </a>
           <section className="section projects-section" id="projects">
             <SectionTitle
               number="01"
@@ -667,6 +827,9 @@ function App() {
                       "Software engineering · Degrees awarded",
                     )}
                   </p>
+                  <strong className="honor"><Award size={17} />
+                    {t("Major de promotion · Génie logiciel 2026", "Top graduate · Software Engineering Class of 2026")}
+                  </strong>
                   <ul className="degree-list">
                     <li>
                       <GraduationCap size={17} />
@@ -690,6 +853,11 @@ function App() {
                       )}
                     </li>
                   </ul>
+                </article>
+                <article>
+                  <span className="timeline-date">2026</span>
+                  <h3>{t("Robotique et automatisme", "Robotics and Automation")}</h3>
+                  <p>{t("Formation complémentaire", "Additional training")} · NovaSavo</p>
                 </article>
                 <article>
                   <span className="timeline-date">2016 — 2023</span>
@@ -761,12 +929,12 @@ function App() {
                 <h3>GCD4F · {t("Finales africaines", "African finals")}</h3>
                 <p>
                   {t(
-                    "Participation aux phases finales africaines de la compétition GCD4F. Une expérience de créativité, de conception et de collaboration.",
-                    "Participation in the African final stages of GCD4F. An experience in creativity, design and collaboration.",
+                    "Avec l’équipe 94, j’ai atteint les finales régionales africaines du GCD4F 2026 grâce à NextLuk, notre application de conseil en style et de mode sur mesure.",
+                    "With Team 94, I reached the 2026 GCD4F Africa Regional Finals with NextLuk, our personal styling and custom fashion app.",
                   )}
                 </p>
+                <Credential item={gcd4f} t={t} compact />
               </div>
-              <span aria-hidden="true">↗</span>
             </div>
           </section>
           <section
@@ -779,29 +947,7 @@ function App() {
               title="Certifications"
               word="GROW"
             />
-            <div className="certifications">
-              {certificates.map(([name, issuer], n) => (
-                <details key={name}>
-                  <summary>
-                    <span className="cert-number">
-                      {String(n + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3>{name}</h3>
-                      <p>{issuer}</p>
-                    </div>
-                    <Plus size={18} className="plus" />
-                    <Minus size={18} className="minus" />
-                  </summary>
-                  <p className="certificate-detail">
-                    {t(
-                      "Certification obtenue. Contactez-moi pour en savoir plus sur cette formation et les compétences acquises.",
-                      "Certification obtained. Contact me to learn more about this training and the skills developed.",
-                    )}
-                  </p>
-                </details>
-              ))}
-            </div>
+            <Credentials t={t} />
           </section>
           <section className="section contact-section grid-paper" id="contact">
             <SectionTitle
@@ -839,7 +985,7 @@ function App() {
               </div>
               <div className="contact-card">
                 <MapPin size={23} />
-                <p>Yaoundé, Cameroun</p>
+                <p>{t("Douala, Cameroun", "Douala, Cameroon")}</p>
                 <span>
                   {t(
                     "À distance ou sur place, donnons vie à vos idées.",
@@ -895,7 +1041,7 @@ function App() {
           <div>
             <h3>{t("Restons en contact", "Let’s connect")}</h3>
             <a href={"mailto:" + email}>{email}</a>
-            <p>Yaoundé, Cameroun</p>
+            <p>{t("Douala, Cameroun", "Douala, Cameroon")}</p>
             <div className="socials">
               <External href={github}>
                 <Github size={18} />

@@ -113,17 +113,84 @@ export const projects = [
     links: [],
   },
 ];
+export const gcd4f = {
+  "id": "gcd4f",
+  "name": "GCD4F · NextLuk",
+  "issuer": "GCD4F"
+};
 export const certificates = [
-  ["Intelligence artificielle", "Cisco Networking Academy"],
-  ["Cybercriminalité", "Organisation des Nations unies (ONU)"],
-  ["Junior Cybersecurity Analyst Career Path", "Cisco Networking Academy"],
-  ["Ethical Hacker", "NetAcad"],
-  ["Sécurité des systèmes d’information (SSI)", "SecNumAcadémie"],
-  ["Introduction to Cybersecurity", "IBM SkillsBuild"],
-  ["Network Support and Security", "NetAcad"],
-  ["Computer System Security", "MIT · Coursera"],
-  ["Computer Security", "Saylor Academy"],
-  ["Python", "freeCodeCamp"],
+  {
+    "id": "junior-analyst",
+    "name": "Junior Cybersecurity Analyst Career Path Exam",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/junior-analyst.pdf",
+    "verifyUrl": "https://www.credly.com/badges/e31bdc90-a55b-456d-90b8-a57f707d67c5/public_url"
+  },
+  {
+    "id": "python",
+    "name": "Python Developer Certification",
+    "issuer": "freeCodeCamp",
+    "verifyUrl": "https://freecodecamp.org/certification/fcc-1cbbf7de-6b25-4058-b04e-c779ca588556/python-v9"
+  },
+  {
+    "id": "cybercriminalite",
+    "name": "Cybercrime",
+    "issuer": "ONU · UNODC",
+    "verifyUrl": "https://elearningunodc.org/admin/tool/certificate/index.php?code=8119457669YT"
+  },
+  {
+    "id": "ssi",
+    "name": "Sécurité des systèmes d’information",
+    "issuer": "ANSSI · SecNumacadémie"
+  },
+  {
+    "id": "ia",
+    "name": "Introduction to Modern AI",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/ia.pdf",
+    "verifyUrl": "https://www.credly.com/badges/7e26e34d-62e7-4b73-8ef0-227a2ba84680/public_url"
+  },
+  {
+    "id": "ethical-hacker",
+    "name": "Ethical Hacker",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/ethical-hacker.pdf",
+    "verifyUrl": "https://www.credly.com/badges/8cb7b717-a2e3-4086-a30f-7fb2fbcb8430/public_url"
+  },
+  {
+    "id": "network-support",
+    "name": "Network Support and Security",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/network-support.pdf",
+    "verifyUrl": "https://www.credly.com/badges/dcb613d6-606a-45cd-bc51-d03ee5942c45/public_url"
+  },
+  {
+    "id": "packet-tracer",
+    "name": "Exploring Networking with Cisco Packet Tracer",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/packet-tracer.pdf"
+  },
+  {
+    "id": "cisco-cyber",
+    "name": "Introduction to Cybersecurity",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/cisco-cyber.pdf",
+    "verifyUrl": "https://www.credly.com/badges/2d8dfa86-583c-41f7-9702-34943d3e8e13/public_url"
+  },
+  {
+    "id": "data-science",
+    "name": "Introduction to Data Science",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/data-science.pdf",
+    "verifyUrl": "https://www.credly.com/badges/21fcb371-d1a4-4778-9550-0fab7730826c/public_url"
+  },
+  {
+    "id": "iot",
+    "name": "Introduction to IoT and Digital Transformation",
+    "issuer": "Cisco Networking Academy",
+    "originalPdf": "/certificates/iot.pdf",
+    "verifyUrl": "https://www.credly.com/badges/ecf306f7-07d0-4950-a24d-e0d7e0047545/public_url"
+  }
 ];
 
 const localProjects = [
