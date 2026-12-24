@@ -5,7 +5,7 @@ const introDuration = 3500;
 export function Intro() {
   const dialog = useRef(null);
   const [visible, setVisible] = useState(() =>
-    !location.hash && !location.search && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    location.pathname === "/" && !location.hash && !location.search && !matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   useEffect(() => {
     if (!visible) return;

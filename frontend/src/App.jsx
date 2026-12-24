@@ -226,53 +226,27 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("All");
   const [showAll, setShowAll] = useState(false);
-  const fromUrl = () =>
-    projects.find(
-      (p) =>
-        p.slug === new URLSearchParams(window.location.search).get("project"),
-    ) || null;
-  const [selected, setSelected] = useState(fromUrl);
+  const slug = window.location.pathname.split("/")[2] ||
+    new URLSearchParams(window.location.search).get("project");
+  const selected = projects.find(p => p.slug === slug);
   useReveal(".section:not(#certifications) .section-heading, .timeline article, .achievement", selected);
   useReveal(".project-card", selected ? "detail" : filter + showAll);
   function openProject(project) {
-    window.history.pushState(
-      { project: true },
-      "",
-      "?project=" + encodeURIComponent(project.slug),
-    );
-    setSelected(project);
+    window.location.assign("/projets/" + project.slug + "/");
   }
   function backToProjects() {
-    window.history.pushState({}, "", window.location.pathname + "#projects");
-    setSelected(null);
-    setTimeout(() => document.getElementById("projects")?.scrollIntoView(), 0);
+    window.location.assign("/#projects");
   }
   function homeNavigation(event) {
     const link = event.target.closest('a[href^="#"]');
-    if (!selected || !link) return;
+    if (!selected || !link || link.hash === "#main") return;
     event.preventDefault();
-    const id = link.getAttribute("href").slice(1);
-    window.history.pushState({}, "", window.location.pathname + "#" + id);
-    setSelected(null);
-    setMenu(false);
-    setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
+    window.location.assign("/" + link.hash);
   }
   useEffect(() => {
-    const sync = () =>
-      setSelected(
-        projects.find(
-          (p) =>
-            p.slug ===
-            new URLSearchParams(window.location.search).get("project"),
-        ) || null,
-      );
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
-  }, []);
-  useEffect(() => {
-    document.title = selected
-      ? selected.name + " — Yvan Tekeng"
-      : "Yvan Tekeng — Ingénieur logiciel à Douala, Cameroun";
+    if (selected && window.location.search.includes("project=")) {
+      window.location.replace("/projets/" + selected.slug + "/");
+    }
   }, [selected]);
   const i = language === "fr" ? 0 : 1;
   const t = (fr, en) => (i === 0 ? fr : en);
@@ -493,7 +467,7 @@ function App() {
             >
               <img
                 src="/images/tekeng-yvan.jpeg"
-                alt="Yvan Duplex Pacom Tekeng Djang"
+                alt="Tekeng Djang Yvan Duplex Pacom"
                 fetchPriority="high"
                 width="952"
                 height="1276"
@@ -645,13 +619,10 @@ function App() {
                           <span key={tech}>{tech}</span>
                         ))}
                       </div>
-                      <button
-                        className="text-link project-more"
-                        onClick={() => openProject(p)}
-                      >
+                      <a className="text-link project-more" href={`/projets/${p.slug}/`}>
                         {t("En savoir plus", "Learn more")}
                         <ArrowRight size={16} />
-                      </button>
+                      </a>
                     </div>
                   </article>
                 ))}
@@ -699,7 +670,7 @@ function App() {
                 </h3>
                 <p>
                   {t(
-                    "Je suis Yvan Duplex Pacom Tekeng Djang, ingénieur des travaux en génie logiciel formé à l’Institut Africain d’Informatique (IAI-Cameroun). J’allie conception logicielle, esprit d’analyse et goût de l’expérimentation.",
+                    "Je suis Tekeng Djang Yvan Duplex Pacom, ingénieur des travaux en génie logiciel formé à l’Institut Africain d’Informatique (IAI-Cameroun). J’allie conception logicielle, esprit d’analyse et goût de l’expérimentation.",
                     "I’m Yvan Duplex Pacom Tekeng Djang, a software engineering graduate of the African Institute of Computer Science (IAI-Cameroon). I combine software design, analytical thinking and a love of experimentation.",
                   )}
                 </p>
@@ -709,6 +680,9 @@ function App() {
                     "From accident detection to AI-powered fashion, I’m interested in technology that addresses real needs. I enjoy learning, collaborating and turning an idea into a working application.",
                   )}
                 </p>
+                <a className="text-link" href="/biographie/">
+                  {t("Biographie et compétences", "Biography and skills (FR)")} <ArrowRight size={16} />
+                </a>
                 <div className="cv-links">
                   <a
                     className="button primary"
