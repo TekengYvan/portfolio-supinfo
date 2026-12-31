@@ -427,16 +427,16 @@ function App() {
                 <Typewriter word="TEKENG DJANG YVAN DUPLEX PACOM" />
               </h1>
               <p className="hero-description">
-                {t(
-                  "Je conçois des solutions numériques utiles, intelligentes et sécurisées. Ma passion : la ",
-                  "I build useful, intelligent and secure digital solutions. My passion: ",
-                )}
                 <strong>
                   {t(
-                    "cybersécurité, l’IoT, la Data Science et l’intelligence artificielle.",
-                    "cybersecurity, IoT, Data Science and artificial intelligence.",
+                    "Major de la promotion 2026 en génie logiciel à l’IAI-Cameroun.",
+                    "Top graduate of the 2026 Software Engineering class at IAI-Cameroon.",
                   )}
-                </strong>
+                </strong>{" "}
+                {t(
+                  "À Douala, je développe des applications web et mobiles et je travaille sur la cybersécurité, les objets connectés et l’IA.",
+                  "Based in Douala, I develop web and mobile apps and work on cybersecurity, connected devices and AI.",
+                )}
               </p>
               <div className="hero-buttons">
                 <a className="button primary" href="#contact">
@@ -679,8 +679,8 @@ function App() {
                 </h3>
                 <p>
                   {t(
-                    "Je suis Tekeng Djang Yvan Duplex Pacom, ingénieur des travaux en génie logiciel formé à l’Institut Africain d’Informatique (IAI-Cameroun). J’allie conception logicielle, esprit d’analyse et goût de l’expérimentation.",
-                    "I’m Yvan Duplex Pacom Tekeng Djang, a software engineering graduate of the African Institute of Computer Science (IAI-Cameroon). I combine software design, analytical thinking and a love of experimentation.",
+                    "Je suis Tekeng Djang Yvan Duplex Pacom, ingénieur des travaux en génie logiciel formé à l’Institut Africain d’Informatique (IAI-Cameroun). J’y ai terminé premier de ma promotion en génie logiciel en 2026.",
+                    "I’m Yvan Duplex Pacom Tekeng Djang, a software engineering graduate of the African Institute of Computer Science (IAI-Cameroon). I graduated at the top of my software engineering class in 2026.",
                   )}
                 </p>
                 <p>
